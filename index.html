@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>دليل مدارس المنطقة الوسطى | WtdOsama 2026</title>
+<meta name="description" content="دليل شامل لبيانات مدارس المنطقة الوسطى — بحث وفلترة فورية، يعمل بدون إنترنت">
+<meta name="theme-color" content="#0d47a1">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== الهيدر العلوي ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 512 512" width="40" height="40"><rect width="512" height="512" rx="110" fill="#0d47a1"/><polygon points="256,124 406,184 256,244 106,184" fill="#fff"/><path d="M186 214 v56 c0 28 140 28 140 0 v-56 l-70 28 z" fill="#fff"/><line x1="406" y1="184" x2="406" y2="264" stroke="#ffc107" stroke-width="10"/><circle cx="406" cy="278" r="14" fill="#ffc107"/><polygon points="146,338 256,363 256,408 146,383" fill="#fff"/><polygon points="366,338 256,363 256,408 366,383" fill="#e3f0ff"/><line x1="256" y1="363" x2="256" y2="408" stroke="#0d47a1" stroke-width="6"/></svg>
+      </span>
+      <div class="brand-text">
+        <strong>مدارس المنطقة الوسطى</strong>
+        <small>دليل النقاط التعليمية</small>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="visitors" title="عدد زياراتك لهذا الموقع">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span id="visitorCount">0</span>
+        <small>زيارة</small>
+      </div>
+      <button id="installBtn" class="icon-btn" title="تثبيت التطبيق على الجهاز" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+      <button id="themeBtn" class="icon-btn" title="الوضع الليلي / النهاري" aria-label="تبديل المظهر">
+        <svg id="moonIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="sunIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" hidden><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== البطل + الإحصائيات ===== -->
+<section class="hero">
+  <h1>دليل مدارس <span>المنطقة الوسطى</span></h1>
+  <p>ابحث عن أي مدرسة بالاسم أو المدينة أو اسم المدير — النتائج تظهر فوراً وتعمل بدون إنترنت</p>
+  <div class="stats">
+    <div class="stat"><strong id="statSchools">0</strong><small>مدرسة</small></div>
+    <div class="stat"><strong id="statCities">0</strong><small>منطقة / مدينة</small></div>
+    <div class="stat"><strong id="statPrincipals">0</strong><small>مدير / مديرة</small></div>
+    <div class="stat"><strong id="statActive">0</strong><small>مدرسة عاملة</small></div>
+  </div>
+</section>
+
+<!-- ===== شريط البحث والفلترة (ثابت أعلى) ===== -->
+<section class="searchbar" id="searchbar">
+  <div class="searchbar-inner">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="searchInput" placeholder="ابحث باسم المدرسة، المدينة، المدير، العنوان..." autocomplete="off">
+      <button id="clearSearch" class="clear-btn" title="مسح البحث" hidden>✕</button>
+    </div>
+    <div class="filters">
+      <select id="cityFilter" aria-label="فلترة حسب المدينة"><option value="">كل المدن</option></select>
+      <select id="gradeFilter" aria-label="فلترة حسب الصف">
+        <option value="">كل الصفوف</option>
+        <option value="0">تمهيدي</option><option value="1">الأول</option><option value="5">الخامس</option>
+        <option value="6">السادس</option><option value="7">السابع</option><option value="8">الثامن</option>
+        <option value="9">التاسع</option><option value="10">العاشر</option><option value="12">الثاني عشر</option>
+      </select>
+      <select id="statusFilter" aria-label="فلترة حسب الحالة">
+        <option value="">كل الحالات</option>
+        <option value="active">عاملة</option>
+        <option value="closed">لا تعمل حالياً</option>
+        <option value="construction">قيد الإنشاء</option>
+      </select>
+      <select id="sortSelect" aria-label="ترتيب النتائج">
+        <option value="id">الترتيب الافتراضي</option>
+        <option value="name">حسب الاسم</option>
+        <option value="city">حسب المدينة</option>
+      </select>
+      <button id="resetBtn" class="reset-btn">إعادة تعيين</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== النتائج ===== -->
+<main class="container">
+  <div class="results-meta">
+    <span id="resultsCount">—</span>
+    <span id="offlineBadge" class="offline-badge" hidden>● وضع عدم الاتصال — البيانات محفوظة على جهازك</span>
+  </div>
+  <div id="cards" class="cards"></div>
+  <div id="emptyState" class="empty" hidden>
+    <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+    <h3>لا توجد نتائج مطابقة</h3>
+    <p>جرّب تغيير كلمة البحث أو إزالة بعض الفلاتر</p>
+    <button class="reset-btn" onclick="resetFilters()">عرض كل المدارس</button>
+  </div>
+</main>
+
+<!-- ===== نافذة تفاصيل المدرسة ===== -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="إغلاق">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ===== التذييل ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg viewBox="0 0 512 512" width="30" height="30"><rect width="512" height="512" rx="110" fill="#0d47a1"/><polygon points="256,124 406,184 256,244 106,184" fill="#fff"/><path d="M186 214 v56 c0 28 140 28 140 0 v-56 l-70 28 z" fill="#fff"/><line x1="406" y1="184" x2="406" y2="264" stroke="#ffc107" stroke-width="10"/><circle cx="406" cy="278" r="14" fill="#ffc107"/><polygon points="146,338 256,363 256,408 146,383" fill="#fff"/><polygon points="366,338 256,363 256,408 366,383" fill="#e3f0ff"/><line x1="256" y1="363" x2="256" y2="408" stroke="#0d47a1" stroke-width="6"/></svg>
+      <div><strong>دليل مدارس المنطقة الوسطى</strong><small>بيانات النقاط التعليمية — بحث فوري يعمل بدون إنترنت</small></div>
+    </div>
+    <div class="footer-meta">
+      <span class="visitors big">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span id="visitorCountFooter">0</span> زيارة
+      </span>
+      <span class="credit">WtdOsama 2026</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64349e94e6b7d92',t:'MTc5NjMwODQzMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64349e94e6b7d92',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
